@@ -1,0 +1,2 @@
+Fichiers publiés de www.ndaygu.com : uniquement ce que le navigateur reçoit déjà.
+Le code source complet (dictionnaire, moteur et serveur de Maryama) reste privé.
