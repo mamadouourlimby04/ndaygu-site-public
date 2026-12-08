@@ -1,0 +1,85 @@
+/* Rubrique « Voix » de Ndaygu : lit le pular à haute voix.
+   Fichier séparé : toutes les classes et les id commencent par « voix- » pour ne rien changer aux autres rubriques.
+   Seules exceptions, la vue #v-voix et l'onglet #tVoix, nommés comme les autres rubriques. */
+:root{--voix:#2c6e49;--voix2:#215538;--voix-clair:#e5f0e8}
+
+/* La vue défile comme Ganndal et À propos */
+#v-voix{overflow-y:auto;overscroll-behavior:contain}
+.voix-w{max-width:880px;padding-block:20px 40px;display:grid;gap:18px}
+
+/* En-tête de la rubrique */
+.voix-tete{display:grid;gap:8px;padding:clamp(20px,4vw,36px);background:radial-gradient(90% 120% at 100% 50%,rgba(44,110,73,.14),transparent 60%),var(--carte);border:1px solid var(--ligne);border-radius:30px;box-shadow:var(--ombre)}
+.voix-tete h1{font:400 clamp(46px,8vw,96px)/.95 var(--titre);margin:0;color:var(--encre);letter-spacing:-.01em}
+.voix-tete p{margin:0;font-size:clamp(17px,2.1vw,21px);line-height:1.4;color:var(--doux);max-width:40ch}
+
+/* État de la connexion à la voix et messages */
+.voix-etat,.voix-msg{font-size:15px;color:var(--doux);min-height:1.4em}
+.voix-etat{padding:10px 16px;border-radius:16px;background:var(--fond2);border:1px solid var(--ligne);font-weight:700}
+.voix-etat.voix-ok{background:var(--voix-clair);border-color:#b9d6c2;color:var(--voix2)}
+.voix-etat.voix-err{background:#fde8e1;border-color:#f0c2b3;color:var(--rouille2)}
+.voix-msg.voix-ok{color:var(--voix2)}
+.voix-msg.voix-err{color:var(--rouille2)}
+
+/* La carte de travail */
+.voix-carte{display:grid;gap:12px;padding:18px 20px 20px;background:var(--carte);border:1px solid var(--ligne);border-radius:24px;box-shadow:var(--ombre)}
+.voix-pdf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.voix-pdf-l{color:var(--doux);font-size:15px}
+.voix-pdf input[type=file]{flex:1 1 240px;min-width:0;max-width:100%;font:inherit;font-size:15px;color:var(--encre)}
+#voix-pdfmsg:empty{display:none}
+.voix-pdf input[type=file]::file-selector-button{font:inherit;font-weight:700;font-size:15px;margin-right:10px;padding:6px 14px;min-height:40px;border-radius:99px;border:1.5px solid var(--ligne);background:var(--fond);color:var(--encre);cursor:pointer}
+#voix-txt{width:100%;min-height:150px;resize:vertical;padding:12px 14px;border:1.5px solid var(--ligne);border-radius:18px;background:var(--fond);color:var(--encre);font:400 21px/1.5 "Andika","Noto Sans Adlam",var(--texte)}
+#voix-txt:focus{border-color:var(--voix);outline:0}
+#voix-txt:focus-visible{outline:3px solid var(--indigo3);outline-offset:2px}
+
+/* Curseurs Vitesse, Variation, Anti-métal */
+.voix-reglages{display:grid;gap:6px;margin-top:2px}
+.voix-sl{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px;color:var(--doux)}
+.voix-sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--encre)}
+.voix-carte input[type=range]{width:100%;accent-color:var(--voix)}
+
+/* Choix du mode de lecture */
+.voix-mode{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0;padding:0;border:0}
+.voix-mode legend{float:left;margin-right:4px;padding:0;color:var(--doux);font-size:15px}
+.voix-mode label{display:flex;align-items:center;gap:7px;font-size:15.5px;cursor:pointer}
+.voix-mode input{width:18px;height:18px;margin:0;accent-color:var(--voix)}
+
+/* Boutons Parler / Arrêter et lien de téléchargement */
+.voix-actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:4px}
+#voix-go{min-height:56px;padding:12px 28px;border:0;border-radius:20px;background:var(--voix);color:#fff;font-size:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 12px 24px -12px rgba(33,85,56,.85)}
+#voix-go:active{transform:translateY(2px) scale(.97)}
+#voix-go:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+#voix-stop{min-height:56px;padding:12px 22px;border-radius:20px;border-color:var(--rouille);color:var(--rouille2);background:var(--carte)}
+#voix-dl{font-weight:700;color:var(--voix2)}
+#voix-rmpdf{font-size:15px}
+
+/* Lecteur maison (Web Audio) */
+.voix-lecteur{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:99px;background:var(--fond);border:1.5px solid var(--ligne)}
+#voix-pp{flex:none;min-width:48px;min-height:44px;padding:0 12px;border:0;background:var(--voix);color:#fff}
+#voix-pos{flex:1;min-width:0}
+#voix-tps{flex:none;white-space:nowrap;font-size:14px;color:var(--doux);font-variant-numeric:tabular-nums}
+
+/* Onglet Voix dans la barre du bas : trois rubriques au lieu de deux */
+.tabs:has(#tVoix){--voix-g:8px;grid-template-columns:1fr 1fr 1fr}
+.tabs:has(#tVoix)::before{width:calc((100% - 2 * var(--pi) - 2 * var(--voix-g)) / 3)}
+.tabs:has(#tVoix):has(#tTrad[aria-current=page])::before{transform:translateX(calc(100% + var(--voix-g)))}
+.tabs:has(#tVoix[aria-current=page])::before{transform:translateX(calc(200% + 2 * var(--voix-g)));background:var(--voix);box-shadow:0 8px 18px -10px rgba(33,85,56,.9)}
+#tVoix[aria-current=page]{background:transparent}
+
+@media(max-width:820px){
+  .tabs:has(#tVoix){--voix-g:6px}
+  .voix-w{padding-block:12px 28px;gap:14px}
+  .voix-tete{border-radius:26px;padding:20px 18px 18px}
+  .voix-carte{padding:14px;border-radius:20px}
+  #voix-txt{font-size:18px;min-height:130px}
+  .voix-sl{grid-template-columns:92px minmax(0,1fr) 44px;font-size:14.5px}
+  #voix-go,#voix-stop{flex:1}
+}
+@media(max-width:400px){
+  .tabs:has(#tVoix) a{gap:6px;font-size:15px}
+  .tabs:has(#tVoix) a .ico{width:20px;height:20px}
+}
+
+/* Bouton « Lire » sous les traductions de Maryama (même allure que ses boutons, sur le fond indigo) */
+.voix-lire-zone{display:flex}
+.voix-lire{min-height:40px;padding:4px 18px;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.voix-lire.voix-lit{background:#fff;color:var(--indigo);border-color:#fff}
