@@ -83,3 +83,6 @@
 .voix-lire-zone{display:flex}
 .voix-lire{min-height:40px;padding:4px 18px;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
 .voix-lire.voix-lit{background:#fff;color:var(--indigo);border-color:#fff}
+
+/* Le mot « Adlam » écrit en adlam dans l'en-tête de la rubrique */
+.voix-adlam{font-family:"Noto Sans Adlam",var(--texte);font-weight:600}
