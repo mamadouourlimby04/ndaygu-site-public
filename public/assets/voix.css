@@ -113,3 +113,11 @@
 .voix-lire-zone{display:flex}
 .voix-lire{min-height:40px;padding:4px 18px;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
 .voix-lire.voix-lit{background:#fff;color:var(--indigo);border-color:#fff}
+
+/* Onglet « Participer » : lien vers la collecte de voix (4 onglets) */
+.tabs:has(#tDon){grid-template-columns:repeat(4,1fr)}
+.tabs:has(#tDon)::before{width:calc((100% - 2 * var(--pi) - 3 * var(--voix-g)) / 4)}
+@media (max-width:480px){
+  .tabs:has(#tDon) a{flex-direction:column;gap:2px;font-size:12px;min-height:54px}
+  .tabs:has(#tDon) a .ico{width:20px;height:20px}
+}
