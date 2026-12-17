@@ -121,3 +121,5 @@
   .tabs:has(#tDon) a{flex-direction:column;gap:2px;font-size:12px;min-height:54px}
   .tabs:has(#tDon) a .ico{width:20px;height:20px}
 }
+#voix-go .ico,#voix-stop .ico,#voix-rmpdf .ico,.voix-lire .ico{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+#voix-pp .ico{width:18px;height:18px;vertical-align:middle}

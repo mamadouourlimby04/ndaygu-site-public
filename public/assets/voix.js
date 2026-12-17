@@ -95,7 +95,7 @@ function toIds(ipa){
 async function reveiller(){ // le serveur gratuit s'endort : on le réveille dès l'ouverture de la page
   $('voix-etat').className='voix-etat';$('voix-etat').textContent='Connexion à la voix… (jusqu\'à 1 minute si le serveur dormait)';
   for(let k=0;k<12;k++){
-    try{const r=await fetch(API_VOIX+'/ping',{cache:'no-store'});if(r.ok){session=true;$('voix-go').disabled=false;$('voix-etat').className='voix-etat voix-ok';$('voix-etat').textContent='✓ Voix prête.';return}}catch(e){}
+    try{const r=await fetch(API_VOIX+'/ping',{cache:'no-store'});if(r.ok){session=true;$('voix-go').disabled=false;$('voix-etat').className='voix-etat voix-ok';$('voix-etat').textContent='Voix prête.';return}}catch(e){}
     await new Promise(r=>setTimeout(r,5000))}
   $('voix-etat').className='voix-etat voix-err';$('voix-etat').textContent='La voix ne répond pas. Réessaie dans quelques minutes.'}
 function lireWav(buf){const v=new DataView(buf);let p=12,sr=22050,data=null;
@@ -153,7 +153,7 @@ const LEC={src:null,debut:0,pos:0,joue:false,raf:0};
 function mmss(s){s=Math.max(0,s);const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0')}
 function majLecteur(){const d=DERNIER?DERNIER.all.length/DERNIER.sr:0;let t=LEC.pos;
   if(LEC.joue&&CTX)t=Math.min(d,CTX.currentTime-LEC.debut);
-  if(!$('voix-pos').matches(':active'))$('voix-pos').value=t;$('voix-tps').textContent=mmss(t)+' / '+mmss(d);$('voix-pp').textContent=LEC.joue?'⏸':'▶'}
+  if(!$('voix-pos').matches(':active'))$('voix-pos').value=t;$('voix-tps').textContent=mmss(t)+' / '+mmss(d);$('voix-pp').innerHTML=LEC.joue?ICO_PAUSE:ICO_JOUER}
 function arreterSource(){if(LEC.src){LEC.src.onended=null;try{LEC.src.stop()}catch(e){}LEC.src=null}cancelAnimationFrame(LEC.raf)}
 async function jouerDepuis(t,garder){if(!DERNIER)return;arreterSource();
   if(!garder&&CTX&&!LEC.joue){CTX.close().catch(()=>{});CTX=null} // coupe une lecture « temps réel » encore en cours
@@ -194,7 +194,7 @@ async function speak(){
     if(!direct&&run===RUN&&tot){jouerDepuis(0,true)}
     $('voix-dl').hidden=false;
     if(direct&&run===RUN){const fin=(t0-ctx.currentTime)*1000;setTimeout(()=>{if(run===RUN){$('voix-stop').hidden=true}},Math.max(0,fin))}
-    $('voix-msg').className='voix-msg voix-ok';$('voix-msg').textContent=(run!==RUN?'■ Lecture arrêtée — ':'✓ ')+(tot/sr).toFixed(1)+' s'+(miss.size?' — symboles ignorés : '+[...miss].join(' '):'');
+    $('voix-msg').className='voix-msg voix-ok';$('voix-msg').textContent=(run!==RUN?'Lecture arrêtée — ':'')+(tot/sr).toFixed(1)+' s'+(miss.size?' — symboles ignorés : '+[...miss].join(' '):'');
   }catch(e){$('voix-msg').className='voix-msg voix-err';$('voix-msg').textContent='Erreur : '+e.message}
   $('voix-go').disabled=false;
 }
@@ -212,7 +212,7 @@ async function lirePdf(){
       for(const it of c.items){txt+=it.str;txt+=it.hasEOL?'\n':''}txt+='\n\n'}
     txt=txt.replace(/-\n(?=\S)/g,'').replace(/([^.!?…؟:\n])\n(?!\n)/g,'$1 ').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
     if(!txt){$('voix-pdfmsg').className='voix-msg voix-err';$('voix-pdfmsg').textContent='Aucun texte trouvé : ce PDF est probablement une image scannée.';return}
-    $('voix-txt').value=txt;$('voix-pdfmsg').className='voix-msg voix-ok';$('voix-pdfmsg').textContent='✓ '+doc.numPages+' page(s), '+txt.length+' caractères extraits.'+(session?'':' Attends « Voix prête » puis appuie sur Parler.');
+    $('voix-txt').value=txt;$('voix-pdfmsg').className='voix-msg voix-ok';$('voix-pdfmsg').textContent=doc.numPages+' page(s), '+txt.length+' caractères extraits.'+(session?'':' Attends « Voix prête » puis appuie sur Parler.');
     if(session)speak();
   }catch(e){$('voix-pdfmsg').className='voix-msg voix-err';$('voix-pdfmsg').textContent='Impossible de lire ce PDF : '+e.message}
 }
@@ -221,7 +221,7 @@ $('voix-rmpdf').onclick=()=>{stopper();$('voix-pdf').value='';$('voix-rmpdf').hi
 $('voix-pp').onclick=()=>{if(LEC.joue)pauseLecteur();else jouerDepuis(LEC.pos)};
 $('voix-pos').oninput=e=>{const d=DERNIER?DERNIER.all.length/DERNIER.sr:0;$('voix-tps').textContent=mmss(+e.target.value)+' / '+mmss(d)};
 $('voix-pos').onchange=e=>{LEC.pos=+e.target.value;if(LEC.joue)jouerDepuis(LEC.pos,true);else majLecteur()};
-$('voix-stop').onclick=()=>{stopper();$('voix-msg').className='voix-msg';$('voix-msg').textContent='■ Lecture arrêtée.'};
+$('voix-stop').onclick=()=>{stopper();$('voix-msg').className='voix-msg';$('voix-msg').textContent='Lecture arrêtée.'};
 $('voix-go').onclick=speak;
 $('voix-antimetal').oninput=e=>$('voix-v-antimetal').textContent=(+e.target.value).toFixed(1);
 $('voix-vitesse').oninput=e=>$('voix-v-vitesse').textContent=(+e.target.value).toFixed(2);
@@ -233,9 +233,10 @@ $('voix-txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.m
 // Il lit la traduction affichée (adlam ou latin) avec les mêmes règles que la rubrique Voix,
 // en temps réel : le son commence dès le premier morceau. Un second appui arrête la lecture.
 let RUN_M=0,CTX_M=null,BOUTON_M=null;
-const LIRE='🔊 Lire';
+const LIRE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Lire';
+const ICO_JOUER='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/></svg>',ICO_PAUSE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="pl" x="6.5" y="5.5" width="4" height="13" rx="1"/><rect class="pl" x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>',ICO_STOP='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="pl" x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>';
 function arreterMaryama(){RUN_M++;if(CTX_M){CTX_M.close().catch(()=>{});CTX_M=null}
-  if(BOUTON_M){BOUTON_M.textContent=LIRE;BOUTON_M.classList.remove('voix-lit')}BOUTON_M=null}
+  if(BOUTON_M){BOUTON_M.innerHTML=LIRE;BOUTON_M.classList.remove('voix-lit')}BOUTON_M=null}
 async function lireMaryama(bouton){
   if(BOUTON_M===bouton){arreterMaryama();return}
   arreterMaryama();stopper();
@@ -248,11 +249,11 @@ async function lireMaryama(bouton){
   try{
     if(!session){ // le serveur gratuit dormait peut-être : on le réveille (1 minute au plus)
       for(let k=0;k<12&&!session&&run===RUN_M;k++){
-        try{const r=await fetch(API_VOIX+'/ping',{cache:'no-store'});if(r.ok){session=true;$('voix-go').disabled=false;$('voix-etat').className='voix-etat voix-ok';$('voix-etat').textContent='✓ Voix prête.';break}}catch(e){}
+        try{const r=await fetch(API_VOIX+'/ping',{cache:'no-store'});if(r.ok){session=true;$('voix-go').disabled=false;$('voix-etat').className='voix-etat voix-ok';$('voix-etat').textContent='Voix prête.';break}}catch(e){}
         await new Promise(r=>setTimeout(r,5000))}
       if(run!==RUN_M)return;
       if(!session)throw new Error('la voix ne répond pas')}
-    bouton.textContent='■ Arrêter';
+    bouton.innerHTML=ICO_STOP+'Arrêter';
     const sr=cfg.audio?.sample_rate||22050;let t0=ctx.currentTime+.05;
     for(let i=0;i<sents.length;i++){if(run!==RUN_M)return;
       const r=await speakSentence(sents[i]);if(run!==RUN_M)return;
@@ -263,8 +264,8 @@ async function lireMaryama(bouton){
       t0=Math.max(t0,ctx.currentTime+.02);src.start(t0);t0+=a.length/sr+.3;
       await new Promise(res=>setTimeout(res,0))}
     setTimeout(()=>{if(run===RUN_M)arreterMaryama()},Math.max(0,(t0-ctx.currentTime)*1000));
-  }catch(e){if(run===RUN_M){arreterMaryama();bouton.textContent='⚠ '+e.message;
-    setTimeout(()=>{if(BOUTON_M!==bouton)bouton.textContent=LIRE},5000)}}
+  }catch(e){if(run===RUN_M){arreterMaryama();bouton.textContent='Erreur : '+e.message;
+    setTimeout(()=>{if(BOUTON_M!==bouton)bouton.innerHTML=LIRE},5000)}}
 }
 const resM=document.getElementById('res');
 function ajouterBoutonsLire(){
@@ -272,7 +273,7 @@ function ajouterBoutonsLire(){
   if(!resM)return;
   for(const pu of resM.querySelectorAll('.r > .pu')){if(pu.nextElementSibling&&pu.nextElementSibling.matches('.voix-lire-zone'))continue;
     const z=document.createElement('div');z.className='voix-lire-zone';
-    const b=document.createElement('button');b.type='button';b.className='voix-lire';b.textContent=LIRE;
+    const b=document.createElement('button');b.type='button';b.className='voix-lire';b.innerHTML=LIRE;
     b.addEventListener('click',ev=>{ev.stopPropagation();lireMaryama(b)});z.append(b);pu.after(z)}}
 if(resM){new MutationObserver(ajouterBoutonsLire).observe(resM,{childList:true});ajouterBoutonsLire()}
 $('voix-go').addEventListener('click',arreterMaryama); // jamais deux voix en même temps
